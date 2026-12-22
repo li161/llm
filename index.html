@@ -86,7 +86,7 @@ Loop 的价值就在于把“推理—行动—观察”连接起来。它既给
 ## 通关标准
 
 你能区分 Message、Turn、Loop、Session、State 和 Context，并解释它们之间如何配合。`},
-{id:"d1",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：从输入到执行入口",title:"01 路线与入口：一条提示词如何进入 DSH",summary:"先沿着用户输入到 Agent 引擎的真实数据流走一遍，建立源码地图。",body:`## 学习策略：先纵后横
+{id:"d1",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：从输入到执行入口",title:"01 路线与入口：一条提示词如何进入 DSH",summary:"先沿着用户输入到 Agent 引擎的真实数据流走一遍，建立源码地图。",body:`## 学习策略：先纵后横
 
 面对一个规模较大的 Harness 仓库，最容易犯的错误是从插件目录开始逐个阅读。这样很快会被大量工具、配置和类型定义淹没。
 
@@ -118,7 +118,7 @@ Loop 的价值就在于把“推理—行动—观察”连接起来。它既给
 ## 通关标准
 
 你能指出消息进入 Agent 执行系统的入口，解释入口函数与底层消息路由的分工，并能从源码验证，而不是只复述概念。`},
-{id:"d2",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：从输入到执行入口",title:"02 三棒点火：消息如何唤醒执行引擎",summary:"从消息进入 Inbox 到驱动器被唤醒，理解执行启动为何需要独立机制。",body:`## 为什么不是收到消息就直接调用模型？
+{id:"d2",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：从输入到执行入口",title:"02 三棒点火：消息如何唤醒执行引擎",summary:"从消息进入 Inbox 到驱动器被唤醒，理解执行启动为何需要独立机制。",body:`## 为什么不是收到消息就直接调用模型？
 
 Agent 可能正处于空闲、执行中、等待工具或正在收尾的状态。新消息到来时，系统必须先决定它应该进入哪个执行位置，以及是否需要唤醒执行驱动器。
 
@@ -145,7 +145,7 @@ Agent 可能正处于空闲、执行中、等待工具或正在收尾的状态�
 ## 通关标准
 
 你能解释消息接收、排队和执行唤醒为什么分离，以及不同输入语义如何影响 Agent 当前回合。`},
-{id:"d3",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：回合与模型调用",title:"03 回合立界：Turn、Message 与执行边界",summary:"厘清一次用户输入、一次模型响应和一次 Agent 执行之间的边界。",body:`## 一个任务为什么会包含多个回合？
+{id:"d3",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：回合与模型调用",title:"03 回合立界：Turn、Message 与执行边界",summary:"厘清一次用户输入、一次模型响应和一次 Agent 执行之间的边界。",body:`## 一个任务为什么会包含多个回合？
 
 用户发送一条消息后，模型可能先请求工具。工具执行完成后，Harness 再次调用模型。模型还可能继续请求其他工具，直到最终返回文本。
 
@@ -171,7 +171,7 @@ Agent 可能正处于空闲、执行中、等待工具或正在收尾的状态�
 ## 通关标准
 
 你能画出 Turn 内部的执行时间线，并指出哪些边界由数据结构定义，哪些边界由 Loop 的控制逻辑决定。`},
-{id:"d4",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：模型调用前后",title:"04 preStep：模型调用前的准备工作",summary:"理解模型看到的上下文是如何被构建出来的。",body:`## 为什么不能把用户消息直接发给模型？
+{id:"d4",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：模型调用前后",title:"04 preStep：模型调用前的准备工作",summary:"理解模型看到的上下文是如何被构建出来的。",body:`## 为什么不能把用户消息直接发给模型？
 
 模型调用需要的不只是最新输入。它通常还需要系统指令、历史对话、工具定义、当前运行状态以及经过裁剪或整理的上下文。
 
@@ -198,7 +198,7 @@ preStep 可以理解为模型调用前的一道准备阶段：把运行时信息
 ## 通关标准
 
 你能解释模型请求是如何组装出来的，并能指出上下文、工具定义和模型参数分别由哪些模块负责。`},
-{id:"d5",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：模型调用前后",title:"05 Step 引擎：模型响应如何驱动下一步",summary:"从模型返回结果开始，追踪解析、工具执行、结果回流和下一步决策。",body:`## Step 是执行引擎的推进单元
+{id:"d5",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：模型调用前后",title:"05 Step 引擎：模型响应如何驱动下一步",summary:"从模型返回结果开始，追踪解析、工具执行、结果回流和下一步决策。",body:`## Step 是执行引擎的推进单元
 
 一次模型调用结束后，Harness 需要识别响应内容：可能是普通文本、工具调用，也可能包含错误或需要特殊处理的输出。
 
@@ -235,7 +235,7 @@ Step 的核心职责，是把当前响应转化为下一步可执行的系统动
 ## 通关标准
 
 你能独立说明一次 Tool Call 的完整生命周期，并指出模型决策与 Harness 执行之间的边界。`},
-{id:"d6",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：流式与收尾",title:"06 BlockAssembler：流式结果如何组织",summary:"理解模型流式输出如何被增量解析为结构化 Block。",body:`## 为什么不能只把 token 拼成字符串？
+{id:"d6",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：流式与收尾",title:"06 BlockAssembler：流式结果如何组织",summary:"理解模型流式输出如何被增量解析为结构化 Block。",body:`## 为什么不能只把 token 拼成字符串？
 
 模型流式输出可能同时包含文本、工具调用参数和其他结构化内容。工具调用的参数还可能分多段到达。如果只把所有 token 拼成一段文本，就无法可靠地识别内容边界和结构变化。
 
@@ -262,7 +262,7 @@ UI 可以边接收边显示文本；但工具调用通常必须等到参数结�
 ## 通关标准
 
 你能解释增量事件如何形成完整 Block，以及为什么结构化组装是流式 Agent 执行的重要基础。`},
-{id:"d7",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：流式与收尾",title:"07 收尾闭环：结束、错误与取消",summary:"追踪正常结束、异常失败和用户中断时的执行收尾。",body:`## Agent 什么时候算真正结束？
+{id:"d7",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：流式与收尾",title:"07 收尾闭环：结束、错误与取消",summary:"追踪正常结束、异常失败和用户中断时的执行收尾。",body:`## Agent 什么时候算真正结束？
 
 模型输出一段文本，并不必然代表任务已经结束。系统还需要判断是否存在待执行工具、是否需要继续推理、是否发生错误或取消，以及最终结果是否已提交。
 
@@ -283,7 +283,7 @@ UI 可以边接收边显示文本；但工具调用通常必须等到参数结�
 ## 通关标准
 
 你能解释 DSH 如何结束一次执行，并区分“模型停止输出”和“Agent 生命周期完成”。`},
-{id:"d8",series:"02 · DeepSeek Harness 主循环",group:"纵向追踪：全链路复盘",title:"08 主循环全景：把源码串成一条链",summary:"把前七篇的入口、准备、执行、流式处理和收尾串成一张完整图。",body:`## 现在回到最初的问题
+{id:"d8",series:"03 · DeepSeek Harness 主循环",group:"纵向追踪：全链路复盘",title:"08 主循环全景：把源码串成一条链",summary:"把前七篇的入口、准备、执行、流式处理和收尾串成一张完整图。",body:`## 现在回到最初的问题
 
 用户发送一条提示词，最终拿到 Agent 回复。中间不是一次模型 API 调用，而是一套持续运行的控制系统。
 
@@ -323,7 +323,7 @@ Step：解析响应 / 执行工具
 ## 通关标准
 
 你能够不依赖文章复述 DSH 单 Agent Loop，并能从源码定位关键节点。达到这里，才算真正掌握主循环，而不是只记住几个术语。`},
-{id:"m1",series:"03 · 多 Agent 编排",group:"从单 Agent 到多 Agent",title:"01 从 Loop 到 Graph：为什么需要编排",summary:"区分 Agent 内部执行循环、Subagent 创建树与任务依赖图。",body:`## 单 Agent Loop 的边界
+{id:"m1",series:"04 · 多 Agent 编排",group:"从单 Agent 到多 Agent",title:"01 从 Loop 到 Graph：为什么需要编排",summary:"区分 Agent 内部执行循环、Subagent 创建树与任务依赖图。",body:`## 单 Agent Loop 的边界
 
 单 Agent Loop 擅长围绕一个目标持续推理和调用工具。但当任务可以拆成多个相对独立的子任务时，单一上下文会面临信息过载、执行串行化和职责混杂的问题。
 
@@ -348,7 +348,7 @@ Step：解析响应 / 执行工具
 ## 通关标准
 
 你能准确区分 Loop、Agent Tree、Task Graph，并知道 DSH 中哪些机制负责委派、哪些机制负责任务依赖。`},
-{id:"m2",series:"03 · 多 Agent 编排",group:"Subagent 的创建与运行",title:"02 Subagent：谁决定创建子 Agent",summary:"理解模型提出委派、Harness 校验管理、Provider 启动执行的职责分工。",body:`## 子 Agent 是模型临时写出来的吗？
+{id:"m2",series:"04 · 多 Agent 编排",group:"Subagent 的创建与运行",title:"02 Subagent：谁决定创建子 Agent",summary:"理解模型提出委派、Harness 校验管理、Provider 启动执行的职责分工。",body:`## 子 Agent 是模型临时写出来的吗？
 
 通常不是。模型可以根据任务判断是否需要委派，并调用 Subagent Tool 提出创建请求；但真正的创建、参数校验、生命周期管理由 Harness 完成。
 
@@ -379,7 +379,7 @@ Spawn 通常创建独立上下文，可以按配置选择独立 Agent Preset。F
 ## 通关标准
 
 你能说清楚：模型负责提出委派，Harness 负责校验和管理，Provider 负责实际启动；并能解释 Spawn 与 Fork 的区别。`},
-{id:"m3",series:"03 · 多 Agent 编排",group:"Subagent 的创建与运行",title:"03 Provider：子 Agent 到底在哪里运行",summary:"理解 Provider 如何把 Agent 管理逻辑与执行后端解耦。",body:`## 为什么需要 Provider 抽象？
+{id:"m3",series:"04 · 多 Agent 编排",group:"Subagent 的创建与运行",title:"03 Provider：子 Agent 到底在哪里运行",summary:"理解 Provider 如何把 Agent 管理逻辑与执行后端解耦。",body:`## 为什么需要 Provider 抽象？
 
 Subagent Manager 需要管理任务状态、父子关系、取消和结果回传，但它不应该把“如何启动一个子 Agent”写死为一种执行方式。
 
@@ -405,7 +405,7 @@ Provider 把启动和运行方式抽象出来。Manager 面向统一接口管理
 ## 通关标准
 
 你能用一句话准确解释 Provider 的抽象边界，并区分 Provider、Preset、Runtime。`},
-{id:"m4",series:"03 · 多 Agent 编排",group:"协作与流程编排",title:"04 Agent Team 与 Workflow：协作还是流程",summary:"理解共享任务板与程序化工作流各自适合什么任务。",body:`## 两种不同的协调方式
+{id:"m4",series:"04 · 多 Agent 编排",group:"协作与流程编排",title:"04 Agent Team 与 Workflow：协作还是流程",summary:"理解共享任务板与程序化工作流各自适合什么任务。",body:`## 两种不同的协调方式
 
 多个 Agent 一起工作，不代表一定要用同一种编排机制。
 
@@ -426,7 +426,7 @@ Provider 把启动和运行方式抽象出来。Manager 面向统一接口管理
 ## 通关标准
 
 你能从任务确定性、共享状态、依赖约束和可观测性出发选择编排方式，而不是把多 Agent 当作默认答案。`},
-{id:"s1",series:"04 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"01 Agent Runtime：工具执行需要什么环境",summary:"区分 Agent 决策层、工具执行层和运行时环境。",body:`## Agent 有工具，不代表工具可以安全执行
+{id:"s1",series:"05 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"01 Agent Runtime：工具执行需要什么环境",summary:"区分 Agent 决策层、工具执行层和运行时环境。",body:`## Agent 有工具，不代表工具可以安全执行
 
 模型可以提出运行命令、修改文件或访问网络，但这些动作最终要由某个执行环境承接。Runtime 提供执行所需的进程、文件系统、环境变量、网络和资源控制能力。
 
@@ -446,7 +446,7 @@ Runtime 是执行基础设施，不等同于 Agent Loop，也不等同于 Sandbo
 ## 通关标准
 
 你能解释 Agent 为什么需要 Runtime，并区分执行承载、权限治理和安全隔离。`},
-{id:"s2",series:"04 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"02 Sandbox：如何建立隔离边界",summary:"从文件、进程、网络和凭据四个维度理解沙箱。",body:`## 沙箱的本质不是 Docker 这个名字
+{id:"s2",series:"05 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"02 Sandbox：如何建立隔离边界",summary:"从文件、进程、网络和凭据四个维度理解沙箱。",body:`## 沙箱的本质不是 Docker 这个名字
 
 Sandbox 的核心是限制执行单元能够影响的资源范围。Docker 可以组合多种 Linux 隔离能力，但容器本身不自动意味着所有安全边界都正确配置。
 
@@ -468,7 +468,7 @@ Sandbox 的核心是限制执行单元能够影响的资源范围。Docker 可�
 ## 通关标准
 
 你能解释沙箱隔离边界，并能指出“容器运行成功”为什么不等于“安全隔离已经完成”。`},
-{id:"s3",series:"04 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"03 持久化、恢复与外部 Agent",summary:"理解长任务、会话恢复、远程执行和状态一致性问题。",body:`## 为什么执行环境还要考虑持久化？
+{id:"s3",series:"05 · Runtime 与 Sandbox",group:"执行环境与安全边界",title:"03 持久化、恢复与外部 Agent",summary:"理解长任务、会话恢复、远程执行和状态一致性问题。",body:`## 为什么执行环境还要考虑持久化？
 
 Agent 任务可能持续很久，也可能因为网络断开、进程退出或机器重启而中断。系统需要明确哪些状态可以恢复，哪些只能重新执行。
 
@@ -490,14 +490,19 @@ Agent 任务可能持续很久，也可能因为网络断开、进程退出或�
 
 ## 通关标准
 
-你能区分会话持久化、任务恢复和运行环境持久化，并解释跨进程、跨机器执行带来的状态一致性问题。`}
+你能区分会话持久化、任务恢复和运行环境持久化，并解释跨进程、跨机器执行带来的状态一致性问题。`},
+{"id":"c1","series":"02 · 配置与能力装配","group":"Profile：运行配置入口","title":"01 Profile：一次 Harness 运行如何选择配置","summary":"理解 Profile 的定位、配置入口与运行形态；不要把它和 Agent Preset 混为一谈。","body":"## 先回答：Profile 管理的是什么？\n\nProfile 是 Harness 运行配置的组织入口。它描述一次运行采用哪套配置组合，以及要纳入哪些能力包等配置来源。它关注的是 Harness 如何被配置和启动，而不是某个 Agent 在对话中扮演什么角色。\n\n可以先用两个问题区分：\n\n- Profile：这次 Harness 运行采用什么整体配置？\n- Agent Preset：这个 Agent 以什么角色和能力组合工作？\n\n一个 Profile 可以承载多个 Agent Preset；多个 Agent 也可以在同一个 Harness 运行环境中使用不同 Preset。\n\n## Profile 不等于一份扁平 JSON\n\n阅读源码时，要把 Profile 当成配置装配入口，而不是只看一个配置文件。重点追踪：\n\n1. Profile 从哪里被选择或加载？\n2. Profile 中如何声明 Bundle？\n3. Profile 自身的 Patch 在哪里定义？\n4. 最终配置由哪个模块读取并交给 Host？\n\n不同运行模式可能使用不同 Profile。不要仅凭名称推断它们的能力差异，要继续追踪实际加载路径和默认值。\n\n## 与 Preset 的边界\n\nProfile 主要组织 Harness 级配置；Preset 主要组织 Agent 级配置。前者影响运行环境和整体能力装配，后者影响具体 Agent 的指令、工具和技能组合。两者会在运行时发生关联，但不是同一个配置层。\n\n## 本关动手任务\n\n在 DSH 仓库中找到 Profile 的类型定义、默认 Profile 和加载入口。画出“选择 Profile → 读取配置 → 交给 Host”的调用链，并记录 Profile 中有哪些字段。\n\n## 通关标准\n\n你能解释 Profile 解决的配置组织问题，并能用源码指出 Profile 与 Agent Preset 的边界。"},
+{"id":"c2","series":"02 · 配置与能力装配","group":"Bundle：能力如何打包","title":"02 Bundle：把一组能力作为整体分发","summary":"理解 Bundle 的打包边界、安装与组合方式，以及它和 Plugin 的区别。","body":"## 为什么需要 Bundle？\n\n如果每一种运行形态都要手动声明一长串插件、资源和配置，复用和分发就会变得困难。Bundle 将一组相关能力及其配置组织成可复用、可安装的单元。\n\nBundle 解决的是“如何把一组能力一起交付和组合”的问题。它不是一个正在执行任务的 Agent，也不等同于单个 Tool。\n\n## Bundle 与 Plugin 的区别\n\n- Plugin：提供具体扩展能力，例如工具、服务、事件处理或界面能力。\n- Bundle：组织和分发一组能力及相关配置，可以包含多个 Plugin 或其他配置资源。\n- Profile：选择并组合 Bundle，形成一次 Harness 运行所需的配置集合。\n\n可以把 Plugin 理解为能力组件，把 Bundle 理解为能力包，把 Profile 理解为运行配置的装配入口。实际包含哪些资源，以 DSH 当前 Bundle manifest 和加载器实现为准。\n\n## Bundle 的关键生命周期\n\n学习时不要只停留在“它是一个包”。要追踪完整生命周期：\n\n1. Bundle 如何声明名称、版本和资源？\n2. 安装或启用状态存在哪里？\n3. Profile 如何引用 Bundle？\n4. Bundle 内的配置如何参与最终合成？\n5. Bundle 更新或移除后，哪些配置会变化？\n\n## 本关动手任务\n\n找到一个实际 Bundle，检查它的 manifest 或配置入口。列出它提供的 Plugin、配置片段和依赖，再追踪 Profile 如何引用它。\n\n## 通关标准\n\n你能区分 Plugin、Bundle、Profile 三个层次，并能解释为什么 Bundle 不是简单的插件目录压缩包。"},
+{"id":"c3","series":"02 · 配置与能力装配","group":"Patch：如何修改配置","title":"03 Patch：在既有配置上做增量修改","summary":"理解 Patch 的覆盖与合并语义、应用顺序和冲突风险。","body":"## 为什么不直接复制一份完整配置？\n\n不同项目、机器和运行场景往往只需要修改少量字段。如果每次都复制完整配置，就会产生大量重复内容，并且上游默认配置升级后难以同步。\n\nPatch 的思路是：保留基础配置，只描述需要改变的部分。\n\n## Patch 不是普通的配置文件\n\nPatch 是一组针对既有配置的变更指令。它可能涉及新增、覆盖或移除配置项。关键不只是 Patch 写了什么，更重要的是：\n\n- Patch 作用于哪个配置对象？\n- 使用什么合并规则？\n- 多个 Patch 按什么顺序应用？\n- 数组是整体替换还是按规则合并？\n- 同一字段被多层修改时，谁优先？\n\n这些必须以 DSH 当前实现为准，不能把所有 Patch 都想当然地理解为深度合并。\n\n## 配置层级与覆盖顺序\n\n阅读 DSH 时，应分别识别 Bundle 提供的 Patch、Profile 自身的 Patch，以及更高层级的本机或命令行覆盖。它们可能构成分层配置来源，但最终优先级必须通过配置合成函数和测试验证。\n\n不要只看配置文件的书写顺序。真正决定结果的是加载器如何收集 Patch、如何排序，以及具体的 merge/apply 实现。\n\n## 本关动手任务\n\n找到 Patch 类型定义和应用函数。选一个字段，分别在基础配置和两个 Patch 中赋不同值，手工推演最终值，再运行测试验证。\n\n## 通关标准\n\n你能说清 Patch 的目标对象、应用顺序、冲突处理和最终覆盖结果，而不是只会解释“Patch 是补丁”。"},
+{"id":"c4","series":"02 · 配置与能力装配","group":"配置合成：从声明到运行","title":"04 配置合成：Profile、Bundle、Patch 与 Preset 如何协作","summary":"把配置装配层和 Agent 能力层连起来，理解最终运行配置如何形成。","body":"## 先分清两条配置链\n\n理解 DSH 时，建议把配置分成两个相关但不同的层次：\n\n**Harness 运行配置链**\n\nProfile 选择运行配置与 Bundle；Bundle 提供可复用的能力和配置资源；Patch 对配置进行增量调整；Host 根据最终配置装配运行时能力。\n\n**Agent 角色能力链**\n\nAgent Preset 组合 Agent 的角色指令、Prompt Sections、Tools、Skills 等能力。Agent 在运行时使用这些配置参与 Loop。\n\n这两条链会在 Host 和 Agent 创建过程中衔接，但不能把 Profile、Bundle、Patch、Preset 当成同一级别的东西。\n\n## 一张概念关系图\n\n```text\nProfile\n  ├─ 选择 Bundle\n  │    ├─ Plugin / 资源 / 配置\n  │    └─ Bundle Patch\n  └─ Profile Patch\n          ↓\n   配置收集与合成\n          ↓\n      Host 启动\n          ↓\n   Agent Preset 被选择\n          ↓\n  Prompt / Tools / Skills\n          ↓\n      Agent Loop\n```\n\n这是一张概念图，不应替代源码调用链。特别是配置优先级、Bundle 内部资源类型和 Preset 的加载时机，都需要逐项从当前版本验证。\n\n## 最容易混淆的四组概念\n\n| 概念 | 不要误解成 | 正确关注点 |\n|---|---|---|\n| Profile | Agent 角色 | Harness 运行配置入口 |\n| Bundle | 单个 Plugin | 能力与配置的分发单元 |\n| Patch | 任意配置覆盖 | 有目标和应用语义的增量修改 |\n| Preset | Profile | Agent 级角色与能力组合 |\n\n## 本关动手任务\n\n从一个实际 Profile 出发，追踪它引用的 Bundle、Bundle Patch、Profile Patch，找到配置合成结果，再追踪 Host 如何创建 Agent，以及 Agent 如何获得 Preset。\n\n最终输出一张图，标出每一步的源码文件、函数、输入和输出。\n\n## 通关标准\n\n你能从一个 Profile 出发，解释 Harness 如何装配运行环境，再解释 Agent Preset 如何为具体 Agent 提供能力；并且能区分“Host 注册了能力”和“某个 Agent 被允许使用能力”。"}
 ];
 const seriesMeta=[
 {title:"01 · Agent 基础",desc:"先从最小闭环出发，建立理解 Agent Runtime 的必要心智模型。",groups:["从最小循环理解 Agent"]},
-{title:"02 · DeepSeek Harness 主循环",desc:"从一条提示词进入 followup()，沿真实调用链走到单 Agent 主循环完整闭环。",groups:["纵向追踪：从输入到执行入口","纵向追踪：回合与模型调用","纵向追踪：模型调用前后","纵向追踪：流式与收尾","纵向追踪：全链路复盘"]},
-{title:"03 · 多 Agent 编排",desc:"从单循环走向多 Agent 协作：委派、进程模型、Provider 与任务编排。",groups:["从单 Agent 到多 Agent","Subagent 的创建与运行","协作与流程编排"]},
-{title:"04 · Runtime 与 Sandbox",desc:"从工具执行环境出发，理解资源边界、隔离、安全与恢复。",groups:["执行环境与安全边界"]}
-];
+{title:"02 · 配置与能力装配",desc:"从 Profile、Bundle、Patch 出发，理解 Harness 如何组合运行配置，再衔接 Agent Preset。",groups:["Profile：运行配置入口","Bundle：能力如何打包","Patch：如何修改配置","配置合成：从声明到运行"]},
+{title:"03 · DeepSeek Harness 主循环",desc:"从一条提示词进入 followup()，沿真实调用链走到单 Agent 主循环完整闭环。",groups:["纵向追踪：从输入到执行入口","纵向追踪：回合与模型调用","纵向追踪：模型调用前后","纵向追踪：流式与收尾","纵向追踪：全链路复盘"]},
+{title:"04 · 多 Agent 编排",desc:"从单循环走向多 Agent 协作：委派、进程模型、Provider 与任务编排。",groups:["从单 Agent 到多 Agent","Subagent 的创建与运行","协作与流程编排"]},
+{title:"05 · Runtime 与 Sandbox",desc:"从工具执行环境出发，理解资源边界、隔离、安全与恢复。",groups:["执行环境与安全边界"]}
+;
 let lessons=load("llm-course-edits",initial),active=null;
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||JSON.parse(JSON.stringify(f))}catch{return JSON.parse(JSON.stringify(f))}}
 function save(){localStorage.setItem("llm-course-edits",JSON.stringify(lessons))}
