@@ -502,7 +502,7 @@ const seriesMeta=[
 {title:"03 · DeepSeek Harness 主循环",desc:"从一条提示词进入 followup()，沿真实调用链走到单 Agent 主循环完整闭环。",groups:["纵向追踪：从输入到执行入口","纵向追踪：回合与模型调用","纵向追踪：模型调用前后","纵向追踪：流式与收尾","纵向追踪：全链路复盘"]},
 {title:"04 · 多 Agent 编排",desc:"从单循环走向多 Agent 协作：委派、进程模型、Provider 与任务编排。",groups:["从单 Agent 到多 Agent","Subagent 的创建与运行","协作与流程编排"]},
 {title:"05 · Runtime 与 Sandbox",desc:"从工具执行环境出发，理解资源边界、隔离、安全与恢复。",groups:["执行环境与安全边界"]}
-;
+];
 let lessons=load("llm-course-edits",initial),active=null;
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||JSON.parse(JSON.stringify(f))}catch{return JSON.parse(JSON.stringify(f))}}
 function save(){localStorage.setItem("llm-course-edits",JSON.stringify(lessons))}
